@@ -11,11 +11,12 @@ export default async function handler(req, res) {
     const offset      = Math.max(0,   parseInt(req.query.offset || '0',  10))
     const statusFilter = req.query.status        || null // abandoned_cart | pix_generated | purchased
     const produtoTipo  = req.query.produto_tipo  || null
+    const imersaoId    = req.query.imersao_id    || null
 
     // KPIs: todos os registros exceto purchased (que já converteram)
-    const { data: all, error: allErr } = await supabase
-      .from('cct_leads')
-      .select('status, produto_tipo, valor')
+    let kpisQuery = supabase.from('cct_leads').select('status, produto_tipo, valor')
+    if (imersaoId) kpisQuery = kpisQuery.eq('imersao_id', imersaoId)
+    const { data: all, error: allErr } = await kpisQuery
 
     if (allErr) throw allErr
 
@@ -52,6 +53,7 @@ export default async function handler(req, res) {
       query = query.in('status', ['abandoned_cart', 'pix_generated'])
     }
     if (produtoTipo) query = query.eq('produto_tipo', produtoTipo)
+    if (imersaoId)   query = query.eq('imersao_id', imersaoId)
 
     const { data, error, count } = await query
     if (error) throw error

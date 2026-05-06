@@ -1325,7 +1325,7 @@ function Dashboard({ token, onLogout }) {
         <CampanhasPanel token={token} onSpendTotal={setSpendTotal} dateRange={campanhasDateRange} />
 
         {/* ── Linha 6: leads pendentes (PIX + abandono) ── */}
-        <LeadsPendentesPanel token={token} />
+        <LeadsPendentesPanel token={token} imersaoId={imersaoView} />
 
         {/* ── Linha 7: tabela de vendas ── */}
         <VendasTable token={token} dateFilter={dateFilter} />

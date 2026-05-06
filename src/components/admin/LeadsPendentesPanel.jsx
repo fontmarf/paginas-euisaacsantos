@@ -47,7 +47,7 @@ function FilterBtn({ active, onClick, children }) {
   )
 }
 
-export default function LeadsPendentesPanel({ token }) {
+export default function LeadsPendentesPanel({ token, imersaoId }) {
   const [data, setData]       = useState(null)
   const [loading, setLoading] = useState(true)
   const [err, setErr]         = useState(null)
@@ -60,8 +60,9 @@ export default function LeadsPendentesPanel({ token }) {
     setLoading(true); setErr(null)
     try {
       const p = new URLSearchParams({ token, limit: String(limit), offset: String(offset) })
-      if (status)  p.set('status', status)
-      if (produto) p.set('produto_tipo', produto)
+      if (status)    p.set('status', status)
+      if (produto)   p.set('produto_tipo', produto)
+      if (imersaoId) p.set('imersao_id', imersaoId)
       const r = await fetch(`/api/dashboard/leads-pendentes?${p}`)
       if (!r.ok) { const j = await r.json(); throw new Error(j.error) }
       setData(await r.json())
@@ -69,7 +70,7 @@ export default function LeadsPendentesPanel({ token }) {
     setLoading(false)
   }
 
-  useEffect(() => { load() }, [status, produto, offset])
+  useEffect(() => { load() }, [status, produto, offset, imersaoId])
 
   const kpis  = data?.kpis  || {}
   const leads = data?.leads || []
