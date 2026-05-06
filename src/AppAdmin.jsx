@@ -951,7 +951,9 @@ function Dashboard({ token, onLogout }) {
   const [dateFilter, setDateFilter] = useState({ preset: 'total', since: null, until: null, start: null, end: null })
   const [imersaoView, setImersaoView] = useState('02')
   const [archiving, setArchiving] = useState(false)
-  const [archiveDone, setArchiveDone] = useState(false)
+  const [archiveDone, setArchiveDone] = useState(() => {
+    try { return localStorage.getItem('cct_archive_i1_done') === '1' } catch { return false }
+  })
 
   const load = useCallback(async () => {
     const dp = dateFilter.since ? `&date_from=${dateFilter.since}&date_to=${dateFilter.until}` : ''
@@ -987,7 +989,11 @@ function Dashboard({ token, onLogout }) {
     try {
       const r = await fetch(`/api/admin?token=${encodeURIComponent(token)}&action=archive_to_i1`)
       const j = await r.json()
-      if (j.ok) { setArchiveDone(true); setImersaoView('02') }
+      if (j.ok) {
+        try { localStorage.setItem('cct_archive_i1_done', '1') } catch {}
+        setArchiveDone(true)
+        setImersaoView('02')
+      }
     } catch {}
     setArchiving(false)
   }
@@ -1074,10 +1080,8 @@ function Dashboard({ token, onLogout }) {
             ))}
           </div>
 
-          {/* Botão arquivar (one-time action) */}
-          {archiveDone ? (
-            <span style={{ fontSize: 10, color: '#22c55e', fontWeight: 700, letterSpacing: '0.06em' }}>✓ I1 arquivada</span>
-          ) : (
+          {/* Botão arquivar — só aparece na I1, some após executado */}
+          {!archiveDone && imersaoView === '01' && (
             <button
               onClick={archiveI1}
               disabled={archiving}
