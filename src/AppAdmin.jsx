@@ -1027,6 +1027,17 @@ function Dashboard({ token, onLogout }) {
   // Order bump conv%
   const bumpConv = vendas > 0 ? Math.round(((kpis?.vendas_order_bump || 0) / vendas) * 100) : 0
 
+  // Data mínima de gasto Meta por imersão (evita puxar dados da imersão anterior)
+  const IMERSAO_INICIO = { '01': null, '02': '2026-05-06' }
+
+  const campanhasDateRange = (() => {
+    const inicio = IMERSAO_INICIO[imersaoView]
+    if (!inicio) return dateFilter.since ? { since: dateFilter.since, until: dateFilter.until } : null
+    if (!dateFilter.since) return { since: inicio, until: todayBRT() }
+    const since = dateFilter.since < inicio ? inicio : dateFilter.since
+    return { since, until: dateFilter.until }
+  })()
+
   const S = { fontFamily: "'JetBrains Mono', monospace", color: '#e4e4e7' }
 
   return (
@@ -1311,7 +1322,7 @@ function Dashboard({ token, onLogout }) {
         </div>
 
         {/* ── Linha 5: campanhas Meta Ads ── */}
-        <CampanhasPanel token={token} onSpendTotal={setSpendTotal} dateRange={dateFilter.since ? { since: dateFilter.since, until: dateFilter.until } : null} />
+        <CampanhasPanel token={token} onSpendTotal={setSpendTotal} dateRange={campanhasDateRange} />
 
         {/* ── Linha 6: leads pendentes (PIX + abandono) ── */}
         <LeadsPendentesPanel token={token} />
