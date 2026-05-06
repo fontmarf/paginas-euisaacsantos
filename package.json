@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "seed": "node scripts/seed.js",
     "seed:metas": "node scripts/seed-metas.js",
-    "seed:evento-urls": "node scripts/seed-evento-urls.js"
+    "seed:evento-urls": "node scripts/seed-evento-urls.js",
+    "archive-i1": "node scripts/archive-i1.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.103.0",

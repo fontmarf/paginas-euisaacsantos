@@ -1,24 +1,27 @@
 import 'dotenv/config'
 import { createClient } from '@supabase/supabase-js'
 
+// Imersão 2 · 16/05/2026 · 10h–13h
+// 150 ingressos (50×R$9 + 50×R$15 + 50×R$19) + OB R$27 + Mesa R$197 × 15 vagas
+// Faturamento total meta: R$7.220
 const METAS = [
-  { chave: 'ingressos_meta_total', valor: 335 },
-  { chave: 'faturamento_ingresso_meta', valor: 6865 },
-  { chave: 'order_bump_pct_meta', valor: 30 },
-  { chave: 'order_bump_faturamento_meta', valor: 4723.5 },
-  { chave: 'mesa_vendas_meta', valor: 15 },
-  { chave: 'mesa_faturamento_meta', valor: 5955 },
-  { chave: 'investimento_meta_ads', valor: 17000 },
-  { chave: 'faturamento_imersao_meta', valor: 17543.5 },
-  { chave: 'cpa_alvo', valor: 50.75 },
-  { chave: 'presenca_pct_meta', valor: 65 },
-  { chave: 'perda_pitch_pct_meta', valor: 20 },
-  { chave: 'conversao_pitch_pct_meta', valor: 15 },
-  { chave: 'mentoria_vendas_meta', valor: 26 },
-  { chave: 'mentoria_preco', valor: 1600 },
-  { chave: 'mentoria_faturamento_meta', valor: 41808 },
-  { chave: 'faturamento_total_meta', valor: 44413 },
-  { chave: 'roas_meta', valor: 2.61 },
+  { chave: 'ingressos_meta_total',        valor: 150 },
+  { chave: 'faturamento_ingresso_meta',   valor: 2150 },
+  { chave: 'order_bump_pct_meta',         valor: 52 },
+  { chave: 'order_bump_faturamento_meta', valor: 2115 },
+  { chave: 'mesa_vendas_meta',            valor: 15 },
+  { chave: 'mesa_faturamento_meta',       valor: 2955 },
+  { chave: 'investimento_meta_ads',       valor: 3000 },
+  { chave: 'faturamento_imersao_meta',    valor: 4265 },
+  { chave: 'faturamento_total_meta',      valor: 7220 },
+  { chave: 'cpa_alvo',                    valor: 20 },
+  { chave: 'presenca_pct_meta',           valor: 65 },
+  { chave: 'perda_pitch_pct_meta',        valor: 20 },
+  { chave: 'conversao_pitch_pct_meta',    valor: 15 },
+  { chave: 'mentoria_vendas_meta',        valor: 10 },
+  { chave: 'mentoria_preco',              valor: 1497 },
+  { chave: 'mentoria_faturamento_meta',   valor: 14970 },
+  { chave: 'roas_meta',                   valor: 2.4 },
 ]
 
 async function main() {

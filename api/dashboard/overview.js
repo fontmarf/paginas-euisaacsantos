@@ -17,13 +17,16 @@ export default async function handler(req, res) {
     const r = getRedis()
     const supabase = getSupabase()
 
+    // Suporta ?imersao=01 para ver dados históricos de uma imersão específica
+    const ativa = await r.get('imersao:ativa')
+    const imersaoParam = req.query.imersao || ativa || null
+    const ck  = imersaoParam ? `imersao:${imersaoParam}:config`      : 'imersao:config'
+    const mck = imersaoParam ? `imersao:${imersaoParam}:mesa:config`  : 'mesa:config'
+    const vk  = imersaoParam ? `imersao:${imersaoParam}:vendas`       : 'imersao:vendas'
+    const mvk = imersaoParam ? `imersao:${imersaoParam}:mesa:vendas`  : 'mesa:vendas'
+
     const [imersaoConfigStr, mesaConfigStr, vendasImersaoStr, vendasMesaStr] =
-      await Promise.all([
-        r.get('imersao:config'),
-        r.get('mesa:config'),
-        r.get('imersao:vendas'),
-        r.get('mesa:vendas'),
-      ])
+      await Promise.all([r.get(ck), r.get(mck), r.get(vk), r.get(mvk)])
 
     const lotes = JSON.parse(imersaoConfigStr || '[]')
     const mesaConfig = JSON.parse(mesaConfigStr || '{}')

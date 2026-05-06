@@ -1,13 +1,26 @@
 import { getRedis } from './_redis.js'
 
+// Resolve chaves Redis da imersão ativa (ou flat keys para backward compat)
+async function resolveKeys(r) {
+  const ativa = await r.get('imersao:ativa')
+  if (ativa) return {
+    config:     `imersao:${ativa}:config`,
+    vendas:     `imersao:${ativa}:vendas`,
+    mesaConfig: `imersao:${ativa}:mesa:config`,
+    mesaVendas: `imersao:${ativa}:mesa:vendas`,
+  }
+  return { config: 'imersao:config', vendas: 'imersao:vendas', mesaConfig: 'mesa:config', mesaVendas: 'mesa:vendas' }
+}
+
 export default async function handler(req, res) {
   try {
     const r = getRedis()
+    const keys = await resolveKeys(r)
     const [imersaoConfigStr, mesaConfigStr, vendasStr, mesaVendasStr] = await Promise.all([
-      r.get('imersao:config'),
-      r.get('mesa:config'),
-      r.get('imersao:vendas'),
-      r.get('mesa:vendas'),
+      r.get(keys.config),
+      r.get(keys.mesaConfig),
+      r.get(keys.vendas),
+      r.get(keys.mesaVendas),
     ])
 
     const lotes = JSON.parse(imersaoConfigStr || '[]')

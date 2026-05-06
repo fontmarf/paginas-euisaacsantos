@@ -247,9 +247,15 @@ export default async function handler(req, res) {
     }
 
     const r = getRedis()
+    const ativa = await r.get('imersao:ativa')
+    const configKey     = ativa ? `imersao:${ativa}:config`      : 'imersao:config'
+    const mesaConfigKey = ativa ? `imersao:${ativa}:mesa:config`  : 'mesa:config'
+    const vendasKey     = ativa ? `imersao:${ativa}:vendas`       : 'imersao:vendas'
+    const mesaVendasKey = ativa ? `imersao:${ativa}:mesa:vendas`  : 'mesa:vendas'
+
     const [imersaoConfigStr, mesaConfigStr] = await Promise.all([
-      r.get('imersao:config'),
-      r.get('mesa:config'),
+      r.get(configKey),
+      r.get(mesaConfigKey),
     ])
     const lotes = JSON.parse(imersaoConfigStr || '[]')
     const mesaConfig = JSON.parse(mesaConfigStr || '{}')
@@ -260,10 +266,10 @@ export default async function handler(req, res) {
     if (loteMatch) {
       produtoTipo = 'imersao'
       loteId = loteMatch.id
-      incrementoRedis = 'imersao:vendas'
+      incrementoRedis = vendasKey
     } else if (mesaConfig.offer_code && mesaConfig.offer_code === offerCode) {
       produtoTipo = 'mesa'
-      incrementoRedis = 'mesa:vendas'
+      incrementoRedis = mesaVendasKey
     } else {
       produtoTipo = 'order_bump'
     }

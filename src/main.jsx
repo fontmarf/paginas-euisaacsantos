@@ -16,6 +16,7 @@ const Root =
   path.startsWith('/v3')             ? lazy(() => import('./AppV3.jsx')) :
   path.startsWith('/v2')             ? lazy(() => import('./AppV2.jsx')) :
   path.startsWith('/v1')             ? lazy(() => import('./AppV1.jsx')) :
+  path === '/'                       ? lazy(() => import('./AppV1.jsx')) :
                                        lazy(() => import('./App.jsx'))
 
 // Tracking ponta-a-ponta:

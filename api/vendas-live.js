@@ -3,10 +3,10 @@ import { getRedis } from './_redis.js'
 export default async function handler(req, res) {
   try {
     const r = getRedis()
-    const [imersao, mesa] = await Promise.all([
-      r.get('imersao:vendas'),
-      r.get('mesa:vendas'),
-    ])
+    const ativa = await r.get('imersao:ativa')
+    const vKey = ativa ? `imersao:${ativa}:vendas`      : 'imersao:vendas'
+    const mKey = ativa ? `imersao:${ativa}:mesa:vendas` : 'mesa:vendas'
+    const [imersao, mesa] = await Promise.all([r.get(vKey), r.get(mKey)])
     res.setHeader('Cache-Control', 's-maxage=5, stale-while-revalidate=10')
     res.status(200).json({
       imersao: parseInt(imersao || '0', 10),

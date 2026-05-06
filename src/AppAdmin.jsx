@@ -16,7 +16,7 @@ function useIsMobile() {
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 const TOKEN_KEY = 'cct_admin_token'
-const EVENT_DATE = new Date('2026-05-02T09:00:00-03:00')
+const EVENT_DATE = new Date('2026-05-16T10:00:00-03:00')
 
 // Data atual em BRT (UTC-3, sem horário de verão no Brasil)
 function todayBRT() {
@@ -53,7 +53,7 @@ function fmtDia(iso) {
 }
 function daysUntilEvent() {
   const todayStr = todayBRT()
-  const eventStr = '2026-05-02'
+  const eventStr = '2026-05-16'
   const msPerDay = 1000 * 60 * 60 * 24
   const diff = new Date(eventStr) - new Date(todayStr)
   return Math.max(0, Math.round(diff / msPerDay))
@@ -949,13 +949,16 @@ function Dashboard({ token, onLogout }) {
   const [lastUpdate, setLastUpdate] = useState(null)
   const [spendTotal, setSpendTotal] = useState(null)
   const [dateFilter, setDateFilter] = useState({ preset: 'total', since: null, until: null, start: null, end: null })
+  const [imersaoView, setImersaoView] = useState('02')
+  const [archiving, setArchiving] = useState(false)
+  const [archiveDone, setArchiveDone] = useState(false)
 
   const load = useCallback(async () => {
     const dp = dateFilter.since ? `&date_from=${dateFilter.since}&date_to=${dateFilter.until}` : ''
     const chartDays = dateFilter.since ? '' : '&days=30'
     try {
       const [r1, r2] = await Promise.all([
-        fetch(`/api/dashboard/overview?token=${encodeURIComponent(token)}${dp}`),
+        fetch(`/api/dashboard/overview?token=${encodeURIComponent(token)}${dp}&imersao=${imersaoView}`),
         fetch(`/api/dashboard/vendas-por-dia?token=${encodeURIComponent(token)}${dp}${chartDays}`),
       ])
       if (r1.status === 401) { onLogout(); return }
@@ -970,13 +973,24 @@ function Dashboard({ token, onLogout }) {
     } finally {
       setLoading(false)
     }
-  }, [token, onLogout, dateFilter])
+  }, [token, onLogout, dateFilter, imersaoView])
 
   useEffect(() => {
     load()
     const t = setInterval(load, 15000)
     return () => clearInterval(t)
   }, [load])
+
+  async function archiveI1() {
+    if (!window.confirm('Arquivar dados atuais como Imersão 1 e ativar Imersão 2?\n\nEsta ação é segura — pode ser executada mais de uma vez sem duplicar dados.')) return
+    setArchiving(true)
+    try {
+      const r = await fetch(`/api/admin?token=${encodeURIComponent(token)}&action=archive_to_i1`)
+      const j = await r.json()
+      if (j.ok) { setArchiveDone(true); setImersaoView('02') }
+    } catch {}
+    setArchiving(false)
+  }
 
   const kpis = overview?.kpis
   const lote = overview?.lote_atual
@@ -1024,9 +1038,51 @@ function Dashboard({ token, onLogout }) {
         borderBottom: '1px solid rgba(255,140,60,0.12)',
         padding: '12px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span style={{ color: '#ff8c3c', fontWeight: 900, fontSize: 13, letterSpacing: '0.12em' }}>ADMIN</span>
           <span style={{ color: '#3f3f46', fontSize: 12 }}>Claude Code · Gestores de Tráfego</span>
+
+          {/* Seletor de imersão */}
+          <div style={{ display: 'flex', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: 3, gap: 2 }}>
+            {[['01', 'I · 2026.1'], ['02', 'II · 2026.2']].map(([id, lbl]) => (
+              <button
+                key={id}
+                onClick={() => setImersaoView(id)}
+                style={{
+                  background: imersaoView === id ? 'linear-gradient(135deg,rgba(255,140,60,0.3),rgba(255,140,60,0.15))' : 'transparent',
+                  border: `1px solid ${imersaoView === id ? 'rgba(255,140,60,0.5)' : 'transparent'}`,
+                  borderRadius: 5, color: imersaoView === id ? '#ff8c3c' : '#52525b',
+                  fontFamily: 'inherit', fontSize: 10, fontWeight: 700,
+                  padding: '4px 12px', cursor: 'pointer', letterSpacing: '0.08em',
+                  transition: 'all 0.15s',
+                  boxShadow: imersaoView === id ? '0 0 10px rgba(255,140,60,0.2)' : 'none',
+                }}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+
+          {/* Botão arquivar (one-time action) */}
+          {archiveDone ? (
+            <span style={{ fontSize: 10, color: '#22c55e', fontWeight: 700, letterSpacing: '0.06em' }}>✓ I1 arquivada</span>
+          ) : (
+            <button
+              onClick={archiveI1}
+              disabled={archiving}
+              style={{
+                background: 'rgba(239,68,68,0.06)',
+                border: '1px solid rgba(239,68,68,0.2)',
+                borderRadius: 6, color: archiving ? '#52525b' : '#ef4444',
+                fontFamily: 'inherit', fontSize: 10, fontWeight: 700,
+                padding: '4px 10px', cursor: archiving ? 'default' : 'pointer',
+                letterSpacing: '0.06em', opacity: archiving ? 0.5 : 1,
+              }}
+            >
+              {archiving ? '…arquivando' : '⬆ Arquivar como I1'}
+            </button>
+          )}
+
           {dias > 0 && (
             <span style={{
               fontSize: 10, fontWeight: 700, padding: '2px 10px', borderRadius: 20,
@@ -1131,7 +1187,7 @@ function Dashboard({ token, onLogout }) {
                 boxShadow: `inset 0 0 40px ${barColor}08`,
               }}>
                 <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.14em', color: barColor, marginBottom: 10, textTransform: 'uppercase' }}>
-                  Meta do dia · {dias}d até 02/05
+                  Meta do dia · {dias}d até 16/05
                 </div>
 
                 {metaDiaria == null ? (
