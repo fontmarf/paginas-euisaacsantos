@@ -1,8 +1,11 @@
 /**
- * Adiciona coluna imersao_id em cct_vendas e cct_leads,
- * e faz backfill de todas as rows existentes como '01'.
+ * Backfill de imersao_id em cct_vendas e cct_leads.
  *
- * Rodar uma vez:
+ * PRÉ-REQUISITO: rode primeiro no Supabase SQL Editor:
+ *   ALTER TABLE cct_vendas ADD COLUMN IF NOT EXISTS imersao_id varchar;
+ *   ALTER TABLE cct_leads  ADD COLUMN IF NOT EXISTS imersao_id varchar;
+ *
+ * Depois:
  *   node --env-file=.env scripts/migrate-imersao-id.js
  */
 
@@ -16,35 +19,25 @@ const supabase = createClient(
 )
 
 async function run() {
-  console.log('1. Adicionando coluna imersao_id em cct_vendas...')
-  const { error: e1 } = await supabase.rpc('exec_sql', {
-    sql: `ALTER TABLE cct_vendas ADD COLUMN IF NOT EXISTS imersao_id varchar;`
-  })
-  if (e1) throw new Error('cct_vendas ALTER: ' + e1.message)
-
-  console.log('2. Adicionando coluna imersao_id em cct_leads...')
-  const { error: e2 } = await supabase.rpc('exec_sql', {
-    sql: `ALTER TABLE cct_leads ADD COLUMN IF NOT EXISTS imersao_id varchar;`
-  })
-  if (e2) throw new Error('cct_leads ALTER: ' + e2.message)
-
-  console.log('3. Backfill cct_vendas → imersao_id = "01"...')
-  const { error: e3, count: c3 } = await supabase
+  console.log('Backfill cct_vendas → imersao_id = "01" (rows sem valor)...')
+  const { error: e1, count: c1 } = await supabase
     .from('cct_vendas')
     .update({ imersao_id: '01' })
     .is('imersao_id', null)
-  if (e3) throw new Error('cct_vendas UPDATE: ' + e3.message)
-  console.log(`   ${c3 ?? 'n'} rows atualizadas`)
+    .select('id', { count: 'exact', head: true })
+  if (e1) throw new Error('cct_vendas: ' + e1.message)
+  console.log(`  cct_vendas: ${c1 ?? '?'} rows marcadas como I1`)
 
-  console.log('4. Backfill cct_leads → imersao_id = "01"...')
-  const { error: e4, count: c4 } = await supabase
+  console.log('Backfill cct_leads → imersao_id = "01" (rows sem valor)...')
+  const { error: e2, count: c2 } = await supabase
     .from('cct_leads')
     .update({ imersao_id: '01' })
     .is('imersao_id', null)
-  if (e4) throw new Error('cct_leads UPDATE: ' + e4.message)
-  console.log(`   ${c4 ?? 'n'} rows atualizadas`)
+    .select('id', { count: 'exact', head: true })
+  if (e2) throw new Error('cct_leads: ' + e2.message)
+  console.log(`  cct_leads: ${c2 ?? '?'} rows marcadas como I1`)
 
-  console.log('\nMigração concluída.')
+  console.log('\nBackfill concluído.')
 }
 
 run().catch((e) => { console.error(e.message); process.exit(1) })
