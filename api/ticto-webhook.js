@@ -315,6 +315,7 @@ export default async function handler(req, res) {
         offer_code:           offerCode,
         produto_tipo:         produtoTipo,
         lote_id:              loteId,
+        imersao_id:           ativa || '01',
         nome:                 customer.nome,
         telefone:             customer.telefone,
         cpf:                  cpf || null,
@@ -526,6 +527,7 @@ export default async function handler(req, res) {
         offer_code: offerCode,
         produto_tipo: produtoTipo,
         lote_id: loteId,
+        imersao_id: ativa || '01',
         valor,
         email: customer.email,
         telefone: customer.telefone,
@@ -572,6 +574,7 @@ export default async function handler(req, res) {
             offer_code: bumpCode,
             produto_tipo: 'order_bump',
             lote_id: null,
+            imersao_id: ativa || '01',
             valor: bumpValor,
             email: customer.email,
             telefone: customer.telefone,
@@ -615,7 +618,7 @@ export default async function handler(req, res) {
             supabase.from('cct_leads').insert({
               email: customer.email, offer_code: offerCode, status: 'purchased',
               produto_tipo: produtoTipo, lote_id: loteId, nome: customer.nome,
-              telefone: customer.telefone, valor,
+              telefone: customer.telefone, valor, imersao_id: ativa || '01',
               ticto_transaction_id: String(transactionId),
               purchased_at: now, updated_at: now,
             }).select('id').single().then(({ data: inserted, error: ie }) => {

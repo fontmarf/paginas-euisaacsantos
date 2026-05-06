@@ -11,7 +11,8 @@
     "seed": "node scripts/seed.js",
     "seed:metas": "node scripts/seed-metas.js",
     "seed:evento-urls": "node scripts/seed-evento-urls.js",
-    "archive-i1": "node scripts/archive-i1.js"
+    "archive-i1": "node scripts/archive-i1.js",
+    "migrate:imersao-id": "node --env-file=.env scripts/migrate-imersao-id.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.103.0",

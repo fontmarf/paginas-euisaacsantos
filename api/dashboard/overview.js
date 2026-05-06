@@ -58,6 +58,7 @@ export default async function handler(req, res) {
     let vendasQuery = supabase
       .from('cct_vendas')
       .select('ticto_transaction_id, produto_tipo, lote_id, valor, meta_capi_sent, status, raw_payload')
+    if (imersaoParam) vendasQuery = vendasQuery.eq('imersao_id', imersaoParam)
     if (dateFrom) vendasQuery = vendasQuery.gte('created_at', brtDateToUtcIso(dateFrom, false))
     if (dateTo)   vendasQuery = vendasQuery.lt('created_at',  brtDateToUtcIso(dateTo,   true))
 
