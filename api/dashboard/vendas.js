@@ -16,9 +16,10 @@ export default async function handler(req, res) {
     const limit = Math.min(200, parseInt(req.query.limit || '50', 10))
     const offset = Math.max(0, parseInt(req.query.offset || '0', 10))
     const produtoTipo = req.query.produto_tipo || null
-    const status = req.query.status || null
-    const dateFrom = req.query.date_from || null
-    const dateTo   = req.query.date_to   || null
+    const status      = req.query.status       || null
+    const dateFrom    = req.query.date_from    || null
+    const dateTo      = req.query.date_to      || null
+    const imersaoId   = req.query.imersao_id   || null
 
     let query = supabase
       .from('cct_vendas')
@@ -33,6 +34,7 @@ export default async function handler(req, res) {
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1)
 
+    if (imersaoId)  query = query.eq('imersao_id', imersaoId)
     if (produtoTipo) query = query.eq('produto_tipo', produtoTipo)
     if (status) query = query.eq('status', status)
     if (dateFrom) query = query.gte('created_at', brtDateToUtcIso(dateFrom, false))

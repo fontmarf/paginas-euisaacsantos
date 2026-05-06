@@ -704,7 +704,7 @@ function MetasPanel({ token }) {
 }
 
 // ─── Tabela de Vendas ──────────────────────────────────────────────────────────
-function VendasTable({ token, dateFilter }) {
+function VendasTable({ token, dateFilter, imersaoId }) {
   const [rows, setRows] = useState([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -716,7 +716,8 @@ function VendasTable({ token, dateFilter }) {
     setLoading(true)
     try {
       const p = new URLSearchParams({ token, limit: String(limit), offset: String(offset) })
-      if (filter) p.set('produto_tipo', filter)
+      if (filter)    p.set('produto_tipo', filter)
+      if (imersaoId) p.set('imersao_id', imersaoId)
       if (dateFilter?.since) { p.set('date_from', dateFilter.since); p.set('date_to', dateFilter.until) }
       const r = await fetch(`/api/dashboard/vendas?${p}`)
       const j = await r.json()
@@ -726,7 +727,7 @@ function VendasTable({ token, dateFilter }) {
     setLoading(false)
   }
 
-  useEffect(() => { load() }, [filter, offset, dateFilter])
+  useEffect(() => { load() }, [filter, offset, dateFilter, imersaoId])
 
   function exportCSV() {
     const headers = ['created_at','produto_tipo','lote_id','valor','email','nome','telefone','utm_source','utm_medium','utm_campaign','fbclid','meta_capi_sent','ticto_transaction_id']
@@ -1332,7 +1333,7 @@ function Dashboard({ token, onLogout }) {
         <LeadsPendentesPanel token={token} imersaoId={imersaoView} />
 
         {/* ── Linha 7: tabela de vendas ── */}
-        <VendasTable token={token} dateFilter={dateFilter} />
+        <VendasTable token={token} dateFilter={dateFilter} imersaoId={imersaoView} />
 
       </div>
     </div>
