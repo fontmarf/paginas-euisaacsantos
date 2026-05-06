@@ -451,7 +451,7 @@ function TotalRow({ rows, attribMap, attribKey }) {
 
 // ─── Painel principal ──────────────────────────────────────────────────────────
 // dateRange: { since: 'YYYY-MM-DD', until: 'YYYY-MM-DD' } | null (vem do Dashboard global)
-export default function CampanhasPanel({ token, onSpendTotal, dateRange }) {
+export default function CampanhasPanel({ token, onSpendTotal, dateRange, imersaoId }) {
   const [campaigns, setCampaigns]     = useState([])
   const [atrib, setAtrib]             = useState(null)
   const [loading, setLoading]         = useState(true)
@@ -467,10 +467,9 @@ export default function CampanhasPanel({ token, onSpendTotal, dateRange }) {
     return 'date_preset='  // Meta: all time
   }
 
-  // Params de data para Supabase (atribuicao)
-  const attribDateParam = dateRange?.since
-    ? `&date_from=${dateRange.since}&date_to=${dateRange.until}`
-    : ''
+  // Params de data + imersão para Supabase (atribuicao)
+  const attribDateParam = (dateRange?.since ? `&date_from=${dateRange.since}&date_to=${dateRange.until}` : '')
+    + (imersaoId ? `&imersao_id=${imersaoId}` : '')
 
   const load = useCallback(async () => {
     setLoading(true); setErr(null); setExpanded({}); setAdExpanded({})

@@ -49,11 +49,13 @@ export default async function handler(req, res) {
       sinceUTC = new Date(sinceBRT.getTime() + BRT_OFFSET_MS).toISOString()
     }
 
+    const imersaoId = req.query.imersao_id || null
     let dbQuery = supabase
       .from('cct_vendas')
       .select('created_at, produto_tipo, valor')
       .gte('created_at', sinceUTC)
       .order('created_at', { ascending: true })
+    if (imersaoId)          dbQuery = dbQuery.eq('imersao_id', imersaoId)
     if (dateFrom && dateTo) dbQuery = dbQuery.lt('created_at', brtDateToUtcIso(dateTo, true))
 
     const { data, error } = await dbQuery

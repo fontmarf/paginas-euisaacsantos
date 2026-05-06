@@ -191,16 +191,17 @@ function MiniCard({ label, value, sub, color, badge }) {
 }
 
 // ─── Heatmap de vendas (dia × hora) ───────────────────────────────────────────
-function SalesHeatmap({ token }) {
+function SalesHeatmap({ token, imersaoId }) {
   const [matrix, setMatrix] = useState({})
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    fetch(`/api/dashboard/heatmap?token=${encodeURIComponent(token)}`)
+    const imParam = imersaoId ? `&imersao_id=${imersaoId}` : ''
+    fetch(`/api/dashboard/heatmap?token=${encodeURIComponent(token)}${imParam}`)
       .then((r) => r.json())
       .then((j) => { setMatrix(j.matrix || {}); setLoaded(true) })
       .catch(() => setLoaded(true))
-  }, [token])
+  }, [token, imersaoId])
 
   const DAYS  = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
   const HOURS = Array.from({ length: 24 }, (_, i) => i)
@@ -962,7 +963,7 @@ function Dashboard({ token, onLogout }) {
     try {
       const [r1, r2] = await Promise.all([
         fetch(`/api/dashboard/overview?token=${encodeURIComponent(token)}${dp}&imersao=${imersaoView}`),
-        fetch(`/api/dashboard/vendas-por-dia?token=${encodeURIComponent(token)}${dp}${chartDays}`),
+        fetch(`/api/dashboard/vendas-por-dia?token=${encodeURIComponent(token)}${dp}${chartDays}&imersao_id=${imersaoView}`),
       ])
       if (r1.status === 401) { onLogout(); return }
       const [j1, j2] = await Promise.all([r1.json(), r2.json()])
@@ -1318,7 +1319,7 @@ function Dashboard({ token, onLogout }) {
         </div>
 
         {/* ── Linha 4: heatmap ── */}
-        <SalesHeatmap token={token} />
+        <SalesHeatmap token={token} imersaoId={imersaoView} />
 
         {/* ── Linha 5: lotes + metas ── */}
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 16 }}>
@@ -1327,7 +1328,7 @@ function Dashboard({ token, onLogout }) {
         </div>
 
         {/* ── Linha 5: campanhas Meta Ads ── */}
-        <CampanhasPanel token={token} onSpendTotal={setSpendTotal} dateRange={campanhasDateRange} />
+        <CampanhasPanel token={token} onSpendTotal={setSpendTotal} dateRange={campanhasDateRange} imersaoId={imersaoView} />
 
         {/* ── Linha 6: leads pendentes (PIX + abandono) ── */}
         <LeadsPendentesPanel token={token} imersaoId={imersaoView} />

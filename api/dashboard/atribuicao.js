@@ -18,9 +18,11 @@ export default async function handler(req, res) {
     const dateFrom = req.query.date_from || null
     const dateTo   = req.query.date_to   || null
 
+    const imersaoId = req.query.imersao_id || null
     let atribQuery = supabase
       .from('cct_vendas')
       .select('utm_campaign, utm_medium, utm_content, utm_term, produto_tipo, valor')
+    if (imersaoId) atribQuery = atribQuery.eq('imersao_id', imersaoId)
     if (dateFrom) atribQuery = atribQuery.gte('created_at', brtDateToUtcIso(dateFrom, false))
     if (dateTo)   atribQuery = atribQuery.lt('created_at',  brtDateToUtcIso(dateTo,   true))
 

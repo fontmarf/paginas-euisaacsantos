@@ -13,10 +13,10 @@ export default async function handler(req, res) {
   try {
     const supabase = getSupabase()
 
-    const { data, error } = await supabase
-      .from('cct_vendas')
-      .select('created_at')
-      .eq('produto_tipo', 'imersao')
+    const imersaoId = req.query.imersao_id || null
+    let q = supabase.from('cct_vendas').select('created_at').eq('produto_tipo', 'imersao')
+    if (imersaoId) q = q.eq('imersao_id', imersaoId)
+    const { data, error } = await q
 
     if (error) return res.status(500).json({ error: error.message })
 
