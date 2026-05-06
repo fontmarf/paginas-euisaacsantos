@@ -139,7 +139,7 @@ function buildFaq(lote) {
   const num = lote?.id != null ? lote.id + 1 : ''
   const preco = lote?.preco ?? '?'
   return [
-    ['Como funciona a imersão?', 'A imersão Claude para Gestores de Tráfego acontece ao vivo no sábado 2 de maio, das 10h às 17h (com pausa pra almoço), via Zoom. O link chega direto no seu WhatsApp após a inscrição, junto com os lembretes antes do início.'],
+    ['Como funciona a imersão?', 'A imersão Claude para Gestores de Tráfego acontece ao vivo no sábado 16 de maio, das 10h às 13h, via Zoom. O link chega direto no seu WhatsApp após a inscrição, junto com os lembretes antes do início.'],
     ['Preciso saber programar?', 'Não. Claude Code é por comando em português. Se você sabe escrever pra um humano, sabe usar.'],
     ['Funciona com Meta Ads e Google Ads?', 'Sim, ambos. A integração é feita via MCP (Model Context Protocol) — vou te mostrar como configurar passo a passo durante a imersão.'],
     ['E se eu não puder assistir no dia?', 'A imersão é 100% ao vivo. Se você quiser garantir a gravação vitalícia, no checkout tem um pacote especial por +R$47 que inclui isso.'],
@@ -472,17 +472,17 @@ function AppV2() {
           <img src="/assets/LOGO.webp" alt="Logo" className="h-14 md:h-16 mb-6 mx-auto md:mx-0" />
           <HeroTitle />
           <p className="hero-subhead text-lg md:text-xl text-txts max-w-3xl md:mx-0 mx-auto mb-10">
-            No próximo <span className="text-white font-bold">dia 02/05</span>, em 6 horas ao vivo, eu te mostro como instalar o Claude Code na sua máquina e deixar ele operando suas contas como um gestor sênior faria. Pausando conjunto que não converte, escalando criativo vencedor, monitorando saldo, gerando relatório decente. <span className="text-white font-bold">Sem n8n. Sem workflow.</span>
+            No próximo <span className="text-white font-bold">dia 16/05</span>, em 3 horas ao vivo, eu te mostro como instalar o Claude Code na sua máquina e deixar ele operando suas contas como um gestor sênior faria. Pausando conjunto que não converte, escalando criativo vencedor, monitorando saldo, gerando relatório decente. <span className="text-white font-bold">Sem n8n. Sem workflow.</span>
           </p>
 
           <div className="flex flex-wrap md:flex-nowrap items-center gap-x-8 gap-y-3 mb-10 justify-center md:justify-start">
             <div className="flex items-center gap-3">
               <span className="badge">Data</span>
-              <p className="text-base font-black whitespace-nowrap">Sábado, 2 de maio</p>
+              <p className="text-base font-black whitespace-nowrap">Sábado, 16 de maio</p>
             </div>
             <div className="flex items-center gap-3">
               <span className="badge">Horário</span>
-              <p className="text-base font-black whitespace-nowrap">10h às 17h</p>
+              <p className="text-base font-black whitespace-nowrap">10h às 13h</p>
             </div>
           </div>
 
@@ -747,7 +747,7 @@ function AppV2() {
               <p>Antes de tudo, sou alguém que já foi refém do operacional — subindo campanha de madrugada, mandando relatório no domingo, com 8 contas pra olhar e nenhum tempo pra crescer.</p>
               <p>Foram <span className="text-white font-bold">+8 anos rodando tráfego pago</span> em diferentes nichos — e-commerce, infoproduto, SaaS, negócio local — gerenciando contas que somam <span className="text-white font-bold">milhões em mídia</span>.</p>
               <p>Quando o Claude Code apareceu, eu virei a chave: parei de tentar automatizar com workflow visual e comecei a comandar. Hoje minha operação roda enquanto eu durmo.</p>
-              <p>E agora, na imersão Claude para Gestores de Tráfego, vou te mostrar exatamente como construir esse mesmo sistema — em 6 horas ao vivo, sem você precisar escrever uma linha de código.</p>
+              <p>E agora, na imersão Claude para Gestores de Tráfego, vou te mostrar exatamente como construir esse mesmo sistema — em 3 horas ao vivo, sem você precisar escrever uma linha de código.</p>
               <div className="grid grid-cols-3 gap-4 pt-6">
                 <div><p className="text-3xl font-black highlight-orange">+R$43M em mídia gerida</p><p className="text-xs text-txts uppercase tracking-wider">Mídia gerenciada</p></div>
                 <div><p className="text-3xl font-black highlight-orange">+8 anos em tráfego</p><p className="text-xs text-txts uppercase tracking-wider">De experiência prática</p></div>
@@ -771,7 +771,7 @@ function AppV2() {
           <p className="uppercase tracking-widest text-sm font-bold eyebrow mb-3">E tem mais</p>
           <h2 className="reveal section-title mb-6">Liberte sua operação… e dê o próximo passo<br /><span className="highlight-orange">com a Mentoria</span></h2>
           <p className="text-lg text-txts max-w-3xl mx-auto mb-14">
-            Em 6 horas você sai com as 5 skills e a Skill Master rodando. Mas se você quiser ir além — ter biblioteca de skills crescendo toda semana, lives de novas automações, suporte direto e templates por nicho — durante a imersão nós vamos abrir uma oportunidade exclusiva: a Mentoria Gestor de Tráfego Automático.
+            Em 3 horas você sai com as 5 skills e a Skill Master rodando. Mas se você quiser ir além — ter biblioteca de skills crescendo toda semana, lives de novas automações, suporte direto e templates por nicho — durante a imersão nós vamos abrir uma oportunidade exclusiva: a Mentoria Gestor de Tráfego Automático.
           </p>
           <div className="grid md:grid-cols-2 gap-6 mb-12 text-left">
             <div className="reveal tech-card ident-card">
@@ -797,7 +797,7 @@ function AppV2() {
             {/* LEFT */}
             <div className="offer-left">
               <h2 className="offer-title">Claude para Gestores de Tráfego<br/><span className="highlight-orange">Acesso completo + bônus</span></h2>
-              <p className="offer-meta">Sábado 2 de maio · 10h às 17h · Online ao vivo · Bônus inclusos</p>
+              <p className="offer-meta">Sábado 16 de maio · 10h às 13h · Online ao vivo · Bônus inclusos</p>
 
               <div className="offer-features">
                 {[
