@@ -53,7 +53,7 @@ const mesaBlocks = [
 
 const mesaPraQuem = [
   { v: true, t: 'Você já sabe que vai travar sozinho quando sair da imersão' },
-  { v: true, t: 'Você valoriza 2 semanas do seu tempo mais do que R$397' },
+  { v: true, t: 'Você valoriza 2 semanas do seu tempo mais do que R$197' },
   { v: true, t: 'Você quer sair da semana com o Jarvis rodando, não só entendido' },
   { v: false, t: 'Você curte descobrir tudo sozinho no tentativa-e-erro' },
   { v: false, t: 'Você ainda não sabe se vai implementar de verdade' },
@@ -231,7 +231,7 @@ function AppMesaDeComando() {
 
               <div className="offer-price">
                 <div className="offer-price-old">
-                  <span className="line-through">R$ 1.497,00</span>
+                  <span className="line-through">R$ 497,00</span>
                   <span className="offer-price-por">POR:</span>
                 </div>
                 <p className="offer-price-main">
@@ -239,7 +239,7 @@ function AppMesaDeComando() {
                   <span className="offer-price-num">{mesa.preco}</span>
                   <sup className="offer-price-cents">,00</sup>
                 </p>
-                <p className="offer-price-sub">ou 12x de R$ 49,70</p>
+                <p className="offer-price-sub">ou 12x de R$ 16,41</p>
               </div>
 
               <BuyButton href={mesa.checkout} className="offer-cta">QUERO MINHA VAGA NA MESA</BuyButton>
